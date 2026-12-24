@@ -1,0 +1,28 @@
+{
+    "name": "poppys-adventure",
+    "version": "0.0.0",
+    "description": "Slide and turn the track pieces to get Poppy's model train from A to B.",
+    "dependencies": {
+        "device": "*"
+    },
+    "files": [
+        "puzzle.ts",
+        "levels.ts",
+        "art.ts",
+        "draw.ts",
+        "main.ts",
+        "README.md"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "public": true,
+    "targetVersions": {
+        "target": "4.2.2",
+        "targetId": "arcade"
+    },
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "tsprj"
+}
