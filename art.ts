@@ -210,18 +210,23 @@ namespace Art {
         . f 7 7 7 7 7 7 7 7 7 7 7 7 f .
         . f 8 8 8 8 8 8 8 8 8 8 8 8 f .
         . f 8 8 8 8 8 8 8 8 8 8 8 8 f .
-        . f 8 8 8 8 8 8 8 8 8 8 8 8 f .
-        . f f f f f f . . f f f f f f .
+        . f 8 8 8 8 f f f f 8 8 8 8 f .
+        . f f f f f . . . . f f f f f .
+        . . f d d f . . . . f d d f . .
+        . . f d d f . . . . f d d f . .
+        . . f 1 1 f . . . . f 1 1 f . .
+        . f 2 2 2 f . . . . f 2 2 2 f .
+        . f f f f f . . . . f f f f f .
     `
     export const DAVID = img`
         . . . f f f f f f f f f f . . .
-        . . f c c c c c c c c c c f . .
-        . f c c e c c c c c c e c c f .
-        . f c c c c c c c c c c c c f .
-        . f c c d c d d d d c d c c f .
-        . f c d d d d d d d d d d c f .
+        . . f e e d e e e e d e e f . .
+        . f e d e e d e e d e e d e f .
+        . f e e d e e e e e e d e e f .
+        . f e e d e d d d d e d e e f .
+        . f e d d d d d d d d d d e f .
         f d f 1 f d d d d d d f 1 f d f
-        f d f e f d d d d d d f e f d f
+        f d f 9 f d d d d d d f 9 f d f
         . f d 3 d d d d d d d d 3 d f .
         . . f d d 2 f f f f 2 d d f . .
         . . f d d d 2 2 2 2 d d d f . .
@@ -235,8 +240,12 @@ namespace Art {
         f d 2 2 2 2 2 2 2 2 2 2 2 2 d f
         . f 2 2 2 2 2 2 2 2 2 2 2 2 f .
         . f a a a a a a a a a a a a f .
-        . f a a a a a a a a a a a a f .
-        . f f f f f f . . f f f f f f .
+        . f a a a a f f f f a a a a f .
+        . f a a a f . . . . f a a a f .
+        . f a a a f . . . . f a a a f .
+        . f a a a f . . . . f a a a f .
+        . f 8 8 8 f . . . . f 8 8 8 f .
+        . f f f f f . . . . f f f f f .
     `
     export const MARY_KATE = img`
         . . . . f f f f f f f f . . . .
@@ -256,8 +265,11 @@ namespace Art {
         . . f 3 3 3 3 3 3 3 3 3 3 f . .
         . f 3 3 3 3 3 3 3 3 3 3 3 3 f .
         . f 3 3 3 3 3 3 3 3 3 3 3 3 f .
-        . f 3 3 3 3 3 3 3 3 3 3 3 3 f .
         . f f f f f f f f f f f f f f .
+        . . . f d f . . . . f d f . . .
+        . . . f d f . . . . f d f . . .
+        . . f 2 2 f . . . . f 2 2 f . .
+        . . f f f f . . . . f f f f . .
     `
     export const ELLIE = img`
         . . . . . . . e e . . . . . . .
@@ -274,7 +286,10 @@ namespace Art {
         . f d 9 9 9 9 9 9 9 9 9 9 d f .
         . f d 9 9 9 9 9 9 9 9 9 9 d f .
         . . f 9 9 9 9 9 9 9 9 9 9 f . .
-        . . f f f f f f f f f f f f . .
+        . . f 9 9 9 f f f f 9 9 9 f . .
+        . . f 9 9 f . . . . f 9 9 f . .
+        . . f 5 5 f . . . . f 5 5 f . .
+        . . f f f f . . . . f f f f . .
     `
     export const POPPY_CHEER = img`
         . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .

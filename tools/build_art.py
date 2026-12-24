@@ -86,18 +86,23 @@ fd777777
 .f777777
 .f888888
 .f888888
-.f888888
-.ffffff.
+.f8888ff
+.fffff..
+..fddf..
+..fddf..
+..f11f..
+.f222f..
+.fffff..
 """
 DAVID = """
 ...fffff
-..fccccc
-.fcceccc
-.fcccccc
-.fccdcdd
-.fcddddd
+..feedee
+.fedeede
+.feedeee
+.feededd
+.feddddd
 fdf1fddd
-fdfefddd
+fdf9fddd
 .fd3dddd
 ..fdd2ff
 ..fddd22
@@ -111,8 +116,12 @@ fd222222
 fd222222
 .f222222
 .faaaaaa
-.faaaaaa
-.ffffff.
+.faaaaff
+.faaaf..
+.faaaf..
+.faaaf..
+.f888f..
+.fffff..
 """
 MARY_KATE = """
 ....ffff
@@ -132,8 +141,11 @@ ff.ffddd
 ..f33333
 .f333333
 .f333333
-.f333333
 .fffffff
+...fdf..
+...fdf..
+..f22f..
+..ffff..
 """
 ELLIE = """
 .......e
@@ -150,7 +162,10 @@ ELLIE = """
 .fd99999
 .fd99999
 ..f99999
-..ffffff
+..f999ff
+..f99f..
+..f55f..
+..ffff..
 """
 
 

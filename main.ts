@@ -22,41 +22,48 @@ const STORY = [
     "Help me get every train running from A to B for them!"
 ]
 
-// The grandkids turn up one by one and stay to watch.
+// The grandkids turn up one by one, then crowd in behind Poppy to watch.
 class Kid {
     name: string
     level: number           // arrives before this level (0 = the first)
     art: Image
-    x: number               // spot beside Poppy while playing...
-    bottom: number
-    storyX: number          // ...and on the story screens
+    x: number               // where the face shows around Poppy while playing
+    y: number
+    backLevel: number       // from this level a smaller kid stands in front...
+    backY: number           // ...so this one moves up behind
+    storyX: number          // the same, on the story screens
+    storyY: number
     welcome: string
     hello: string
     cheers: string[]
-    constructor(name: string, level: number, art: Image, x: number, bottom: number, storyX: number,
-        welcome: string, hello: string, cheers: string[]) {
+    constructor(name: string, level: number, art: Image, x: number, y: number, backLevel: number, backY: number,
+        storyX: number, storyY: number, welcome: string, hello: string, cheers: string[]) {
         this.name = name
         this.level = level
         this.art = art
         this.x = x
-        this.bottom = bottom
+        this.y = y
+        this.backLevel = backLevel
+        this.backY = backY
         this.storyX = storyX
+        this.storyY = storyY
         this.welcome = welcome
         this.hello = hello
         this.cheers = cheers
     }
 }
+// Back row first, so the smaller kids are drawn in front.
 const KIDS = [
-    new Kid("AJ", 3, Art.AJ, 128, 62, 0,
+    new Kid("AJ", 3, Art.AJ, 128, 65, 11, 51, 58, 18,
         "Look who's here! It's my grandkid AJ!", "Hi Poppy! Can I watch the trains?",
         ["Go Poppy, go!", "That was awesome!", "You got this, Poppy!"]),
-    new Kid("DAVID", 7, Art.DAVID, 144, 62, 128,
+    new Kid("DAVID", 7, Art.DAVID, 144, 67, 15, 54, 126, 26,
         "Well hello, David! Pull up a stool.", "Wow, Poppy! That's a lot of track!",
         ["Nice one, Poppy!", "Faster, faster!", "Poppy's the best!"]),
-    new Kid("MARY KATE", 11, Art.MARY_KATE, 129, 79, 24,
+    new Kid("MARY KATE", 11, Art.MARY_KATE, 127, 66, 99, 66, 38, 42,
         "Mary Kate! You're just in time.", "Choo choo! I want to see them go!",
         ["Yay, Poppy!", "You can do it!", "Choo choo!"]),
-    new Kid("ELLIE", 15, Art.ELLIE, 144, 79, 104,
+    new Kid("ELLIE", 15, Art.ELLIE, 144, 68, 99, 68, 128, 52,
         "And here's baby Ellie! Now everybody's here.", "Goo! Choo!",
         ["Goo goo!", "Choo! Choo!", "Ba ba!"])
 ]
@@ -74,6 +81,7 @@ const MORE_INTROS = ["Take your time with this one.", "Measure twice, slide once
 let mode = Mode.Title
 let level = 0
 let page = 0                    // of the story
+let arrivedAt = 0
 let visitor: Kid = null         // who the story is about; null = the opening
 let unlocked = Math.min(settings.readNumber(SAVE_KEY) || 0, LEVEL_COUNT - 1)
 let board: Board = null
@@ -200,6 +208,7 @@ function goToLevel(n: number) {
         if (kid.level == n) {
             mode = Mode.Story
             visitor = kid
+            arrivedAt = game.runtime()
             hopUntil = game.runtime() + 2000
             say(kid.welcome)
             return
@@ -562,7 +571,7 @@ function drawGame(target: Image) {
     target.fillRect(0, 94, PANEL_X, 26, 9)
     target.fillRect(PANEL_X, 34, 32, 86, 9)
     for (const kid of kidsHere()) {
-        target.drawTransparentImage(kid.art, kid.x, kid.bottom - kid.art.height - hop(kid))
+        target.drawTransparentImage(kid.art, kid.x, (level >= kid.backLevel ? kid.backY : kid.y) - hop(kid))
     }
     target.drawTransparentImage(poppyFrame(), 128, 76)
     drawSpeech(target)
@@ -616,14 +625,22 @@ function drawStory(target: Image) {
     for (let i = 0; i < 7; i++) {
         if (i < 2 || i > 4) target.drawTransparentImage(Draw.train(i % 5 == 0, 0), 2 + i * 23, 28)
     }
-    drawDouble(target, poppyFrame(), 48, 4)
+    // the family behind the bench, faces around Poppy
+    const arriving = mode == Mode.Story ? visitor : null
     for (const kid of kidsHere()) {
-        drawDouble(target, kid.art, kid.storyX, 82 - kid.art.height * 2 - hop(kid) * 2)
+        if (kid != arriving) drawDouble(target, kid.art, kid.storyX, kid.storyY - hop(kid))
     }
+    drawDouble(target, poppyFrame(), mode == Mode.Story && !visitor ? 48 : 76, 4)
     // workbench
     target.fillRect(0, 76, 160, 44, 14)
     target.fillRect(0, 76, 160, 1, 15)
     if (mode == Mode.End) passingTrain(target, 72)
+
+    // whoever just got here walks in, in front of the bench
+    if (arriving) {
+        const x = Math.min(2, Math.idiv(game.runtime() - arrivedAt, 25) - 34)
+        drawDouble(target, arriving.art, x, 90 - arriving.art.height * 2 - hop(arriving))
+    }
 
     target.fillRect(2, 91, 156, 28, 15)
     target.fillRect(3, 92, 154, 26, 1)
@@ -632,9 +649,9 @@ function drawStory(target: Image) {
         target.print(speech[i].substr(0, left), 5, 92 + i * 9, 15, image.font8)
         left -= speech[i].length
     }
-    target.fillRect(PANEL_X - 6, 0, 38, mode == Mode.Story ? 23 : 12, 12)
-    Draw.button(target, 124, 2, "A", mode == Mode.Story ? "NEXT" : "MENU")
-    if (mode == Mode.Story) Draw.button(target, 124, 13, "B", "SKIP")
+    target.fillRect(0, 0, 38, mode == Mode.Story ? 23 : 12, 12)
+    Draw.button(target, 2, 2, "A", mode == Mode.Story ? "NEXT" : "MENU")
+    if (mode == Mode.Story) Draw.button(target, 2, 13, "B", "SKIP")
 }
 
 // ------------------------------------------------------------------- setup
