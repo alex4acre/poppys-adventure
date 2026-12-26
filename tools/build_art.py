@@ -8,7 +8,7 @@ Characters are palette colors (see PALETTE), '.' is see-through.
 import os, sys
 
 PALETTE = ["000000", "ffffff", "d8322f", "e58f74", "f96302", "ffd23f", "2c7a4b", "4fa35a",
-           "1c86f2", "a5dcf2", "868d94", "cfd4d6", "35403c", "f6bf98", "8a5530", "161a1d"]
+           "1c86f2", "a5dcf2", "c4742e", "cfd4d6", "35403c", "f6bf98", "8a5530", "161a1d"]
 
 # Left half of the head; the right half is a mirror image.
 HEAD = """
@@ -20,8 +20,8 @@ HEAD = """
 ..f1b1dddddd
 ..f11ddddddd
 ..f1bddddddd
-..f11daaaddd
-.ff1daddaddd
+..f11dbbbddd
+.ff1dbddbddd
 f3f1d1888ddd
 f3f1d18f8ddd
 f3f1d1888ddd
@@ -69,8 +69,8 @@ AJ = """
 .f555d55
 .f55dd5d
 .f5ddddd
-fdf1fddd
-fdf8fddd
+fdfdfddd
+fdfdfddd
 .fd3dddd
 ..fdd2ff
 ..fddd22
@@ -101,8 +101,8 @@ DAVID = """
 .feedeee
 .feededd
 .feddddd
-fdf1fddd
-fdf9fddd
+fdfdfddd
+fdfdfddd
 .fd3dddd
 ..fdd2ff
 ..fddd22
@@ -115,24 +115,24 @@ fdf9fddd
 fd222222
 fd222222
 .f222222
-.faaaaaa
-.faaaaff
-.faaaf..
-.faaaf..
-.faaaf..
+.fcccccc
+.fccccff
+.fcccf..
+.fcccf..
+.fcccf..
 .f888f..
 .fffff..
 """
 MARY_KATE = """
 ....ffff
-..ffeeee
-.feeeeee
-.feeeedd
-feeedddd
+..ffaaaa
+.faaeaaa
+.faeaadd
+faaadddd
 f2fdfddd
-eefdfddd
-eefd3ddd
-eeffdd2f
+aafdfddd
+aefd3ddd
+aaffdd2f
 ff.ffddd
 ...f33fd
 ..f33333

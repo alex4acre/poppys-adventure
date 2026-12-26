@@ -19,10 +19,10 @@ namespace Draw {
         if (style != 2) {
             img.fillRect(1, 0, 14, 16, 15)
             img.fillRect(0, 1, 16, 14, 15)
-            img.fillRect(1, 1, 14, 14, bolted ? 10 : 11)
+            img.fillRect(1, 1, 14, 14, bolted ? 12 : 11)
             img.fillRect(1, 1, 14, 1, bolted ? 11 : 1)
         }
-        const rail = style == 1 ? 4 : 15
+        const rail = style == 1 ? 4 : bolted ? 11 : 15
         for (let y = 0; y < TILE; y++) {
             for (let x = 0; x < TILE; x++) {
                 let across = 0          // distance from the middle of the line
@@ -82,10 +82,10 @@ namespace Draw {
         . . . . . . . . . . . . . . . .
         f f f f f f f f f f f f f . . .
         f 2 2 2 2 f c c c c c c f f . .
-        f 2 3 3 2 f c a a a a c f 2 f .
+        f 2 3 3 2 f c b b b b c f 2 f .
         f 2 3 2 2 f c c c c f f c f 5 f
-        f 2 2 2 2 f 5 c c f a a f f 5 f
-        f 2 2 2 2 f 5 c c f a a f f 5 f
+        f 2 2 2 2 f 5 c c f b b f f 5 f
+        f 2 2 2 2 f 5 c c f b b f f 5 f
         f 2 2 2 2 f c c c c f f c f 5 f
         f 2 2 2 2 f c c c c c c f 2 f .
         f 2 2 2 2 f c c c c c c f f . .
@@ -146,19 +146,21 @@ namespace Draw {
         target.print(text, x - Math.idiv(text.length * font.charWidth, 2), y, color, font)
     }
 
-    // Break text into lines of at most `width` letters.
+    // Break text into lines of at most `width` letters. "\n" starts a new line.
     export function wrap(text: string, width: number): string[] {
         const lines: string[] = []
-        let line = ""
-        for (const word of text.split(" ")) {
-            if (line && line.length + 1 + word.length > width) {
-                lines.push(line)
-                line = word
-            } else {
-                line = line ? line + " " + word : word
+        for (const part of text.split("\n")) {
+            let line = ""
+            for (const word of part.split(" ")) {
+                if (line && line.length + 1 + word.length > width) {
+                    lines.push(line)
+                    line = word
+                } else {
+                    line = line ? line + " " + word : word
+                }
             }
+            lines.push(line)
         }
-        lines.push(line)
         return lines
     }
 }

@@ -269,7 +269,7 @@ function pressA() {
             goToLevel(level + 1)
         } else {
             mode = Mode.End
-            say("Every train is running, and the whole family's here. Thank you!")
+            say("The whole family's here!\nThank ya, thank ya,\nthank ya!")
         }
     } else if (mode == Mode.End) {
         level = 0
